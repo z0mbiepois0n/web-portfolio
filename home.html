@@ -124,6 +124,81 @@
         padding: 20px;
       }
 
+      /* Embedded Python playground */
+      .python-playground {
+        width: 100%;
+        overflow: hidden;
+        border-radius: 8px;
+        background: #20232b;
+        color: #f5f5f5;
+      }
+
+      .python-playground label {
+        display: block;
+        padding: 12px 16px;
+        background: #303541;
+        font-weight: bold;
+      }
+
+      .python-playground textarea {
+        display: block;
+        width: 100%;
+        min-height: 160px;
+        resize: vertical;
+        padding: 16px;
+        border: 0;
+        border-radius: 0;
+        background: #20232b;
+        color: #f5f5f5;
+        font: 14px/1.5 monospace;
+        tab-size: 4;
+      }
+
+      .python-playground textarea:focus {
+        outline: 2px solid #8bc34a;
+        outline-offset: -2px;
+      }
+
+      .python-controls {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        background: #303541;
+      }
+
+      .python-controls button {
+        padding: 8px 14px;
+        border: 0;
+        border-radius: 4px;
+        background: #4caf50;
+        color: white;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .python-controls button:disabled {
+        cursor: wait;
+        opacity: 0.7;
+      }
+
+      .python-controls p {
+        margin: 0;
+        font-size: 0.9rem;
+      }
+
+      .python-playground pre {
+        min-height: 48px;
+        max-height: 240px;
+        overflow: auto;
+        margin: 0;
+        padding: 16px;
+        border-top: 1px solid #454b57;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font: 14px/1.5 monospace;
+      }
+
       /* Footer */
       footer {
         padding: 20px;
@@ -142,6 +217,42 @@
         }
       }
     </style>
+    <script defer src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+    <script defer>
+      document.addEventListener("DOMContentLoaded", () => {
+        const editor = document.querySelector("#python-code");
+        const runButton = document.querySelector("#run-python");
+        const status = document.querySelector("#python-status");
+        const output = document.querySelector("#python-output");
+        let pyodide;
+
+        runButton.addEventListener("click", async () => {
+          runButton.disabled = true;
+          status.textContent = "Starting Python…";
+          output.textContent = "";
+
+          try {
+            if (!window.loadPyodide) {
+              throw new Error("Python could not load. Check your internet connection and try again.");
+            }
+            if (!pyodide) {
+              pyodide = await loadPyodide();
+            }
+
+            status.textContent = "Running…";
+            pyodide.runPython("import io, sys\nsys.stdout = io.StringIO()");
+            await pyodide.runPythonAsync(editor.value);
+            output.textContent = pyodide.runPython("sys.stdout.getvalue()") || "(No output. Try using print().)";
+            status.textContent = "Done";
+          } catch (error) {
+            output.textContent = error.message;
+            status.textContent = "Python error";
+          } finally {
+            runButton.disabled = false;
+          }
+        });
+      });
+    </script>
   </head>
   <body>
     <!-- Header -->
@@ -187,7 +298,17 @@
       <div class="main">
         <h2>TITLE HEADING</h2>
         <h5>Title description, Oct 7, 2025</h5>
-        <div class="fakeimg" style="height: 200px" alt="placeholder">Image</div>
+        <section class="python-playground" aria-label="Interactive Python editor">
+          <label for="python-code">Try Python</label>
+          <textarea id="python-code" spellcheck="false" aria-describedby="python-status">print("Hello from Python!")
+for number in range(1, 4):
+    print(number)</textarea>
+          <div class="python-controls">
+            <button id="run-python" type="button">Run Python</button>
+            <p id="python-status" role="status" aria-live="polite">Edit the code and select Run Python.</p>
+          </div>
+          <pre id="python-output" aria-label="Python output"></pre>
+        </section>
         <p>Some text..</p>
         <p>
           Sunt in culpa qui officia deserunt mollit anim id est laborum
