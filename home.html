@@ -244,12 +244,30 @@
               pyodide = await loadPyodide();
             }
 
+            status.textContent = "Loading Blackjack…";
+            const response = await fetch("python-code/blackjack.py");
+            if (!response.ok) {
+              throw new Error(
+                `Could not load python-code/blackjack.py (${response.status})`,
+              );
+            }
+
+            const code = await response.text();
+            editor.value = code;
+
             status.textContent = "Running…";
             pyodide.runPython("import io, sys\nsys.stdout = io.StringIO()");
-            await pyodide.runPythonAsync(editor.value);
+
+            // Set up browser prompts before running interactive Python.
+            pyodide.globals.set(
+              "input",
+              (prompt = "") => window.prompt(prompt) || "",
+            );
+
+            await pyodide.runPythonAsync(code);
             output.textContent =
               pyodide.runPython("sys.stdout.getvalue()") ||
-              "(No output. Try using print().)";
+              "(The program finished without output.)";
             status.textContent = "Done";
           } catch (error) {
             output.textContent = error.message;
@@ -307,21 +325,19 @@
         <h5>Title description, Oct 7, 2025</h5>
         <section
           class="python-playground"
-          aria-label="Interactive Python editor"
+          aria-label="Interactive Blackjack program"
         >
-          <label for="python-code">Try Python</label>
+          <label for="python-code">Python Blackjack</label>
           <textarea
             id="python-code"
             spellcheck="false"
             aria-describedby="python-status"
-          >
-print("Hello from Python!")
-for number in range(1, 4):
-    print(number)</textarea>
+            readonly
+          >Loading python-code/blackjack.py…</textarea>
           <div class="python-controls">
-            <button id="run-python" type="button">Run Python</button>
+            <button id="run-python" type="button">Run Blackjack</button>
             <p id="python-status" role="status" aria-live="polite">
-              Edit the code and select Run Python.
+              Select Run Blackjack to start.
             </p>
           </div>
           <pre id="python-output" aria-label="Python output"></pre>
