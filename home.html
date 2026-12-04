@@ -125,92 +125,139 @@
         padding: 20px;
       }
 
-      /* Embedded Python playground */
+      /* Terminal-style Blackjack playground */
       .python-playground {
         width: 100%;
         overflow: hidden;
+        border: 1px solid #343a40;
         border-radius: 8px;
-        background: #20232b;
-        color: #f5f5f5;
+        background: #0b0f14;
+        color: #d7e0e8;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", monospace;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
       }
 
-      .python-playground label {
-        display: block;
-        padding: 12px 16px;
-        background: #303541;
-        font-weight: bold;
-      }
-
-      .python-playground textarea {
-        display: block;
-        width: 100%;
-        min-height: 160px;
-        resize: vertical;
-        padding: 16px;
-        border: 0;
-        border-radius: 0;
-        background: #20232b;
-        color: #f5f5f5;
-        font: 14px/1.5 monospace;
-        tab-size: 4;
-      }
-
-      .python-playground textarea:focus {
-        outline: 2px solid #8bc34a;
-        outline-offset: -2px;
-      }
-
-      .python-controls {
+      .terminal-titlebar {
         display: flex;
         align-items: center;
-        gap: 12px;
-        padding: 12px 16px;
-        background: #303541;
+        gap: 8px;
+        padding: 10px 14px;
+        background: #202630;
+        border-bottom: 1px solid #343a40;
+        font-size: 0.9rem;
+        font-weight: 700;
       }
 
-      .python-controls button {
-        padding: 8px 14px;
+      .terminal-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ff5f56;
+      }
+
+      .terminal-dot:nth-child(2) {
+        background: #ffbd2e;
+      }
+
+      .terminal-dot:nth-child(3) {
+        background: #27c93f;
+      }
+
+      .terminal-title {
+        margin-left: 6px;
+      }
+
+      .terminal-output {
+        min-height: 220px;
+        max-height: 420px;
+        overflow: auto;
+        margin: 0;
+        padding: 18px;
+        color: #d7e0e8;
+        background: #0b0f14;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", monospace;
+      }
+
+      .terminal-input-line {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 18px 14px;
+        background: #0b0f14;
+      }
+
+      .terminal-prompt {
+        color: #54d18b;
+        white-space: nowrap;
+      }
+
+      .terminal-input-line input {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 0;
         border: 0;
-        border-radius: 4px;
-        background: #4caf50;
+        outline: 0;
+        background: transparent;
+        color: #f5f5f5;
+        font: inherit;
+      }
+
+      .terminal-input-line input::placeholder {
+        color: #788493;
+      }
+
+      .terminal-controls {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 16px;
+        background: #202630;
+        border-top: 1px solid #343a40;
+      }
+
+      .terminal-controls button,
+      .terminal-input-line button {
+        padding: 8px 14px;
+        border: 1px solid #31945e;
+        border-radius: 5px;
+        background: #23834e;
         color: white;
         font: inherit;
         cursor: pointer;
       }
 
-      .python-controls button:disabled {
-        cursor: wait;
-        opacity: 0.7;
+      .terminal-controls button:hover,
+      .terminal-input-line button:hover {
+        background: #2ca05f;
       }
 
-      .python-controls p {
+      .terminal-controls button:disabled {
+        cursor: wait;
+        opacity: 0.65;
+      }
+
+      .terminal-controls button.secondary {
+        border-color: #586474;
+        background: #303a48;
+      }
+
+      .terminal-controls button.secondary:hover {
+        background: #3b4858;
+      }
+
+      .terminal-status {
         margin: 0;
+        color: #abb7c4;
         font-size: 0.9rem;
       }
 
-      .python-answer-controls {
-        display: flex;
-        gap: 8px;
-        padding: 12px 16px;
-        background: #303541;
-      }
-
-      .python-answer-controls input {
-        min-width: 0;
-        padding: 8px;
-        font: inherit;
-      }
-
-      .python-playground pre {
-        min-height: 48px;
-        max-height: 240px;
-        overflow: auto;
-        margin: 0;
-        padding: 16px;
-        border-top: 1px solid #454b57;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-        font: 14px/1.5 monospace;
+      .terminal-error {
+        color: #ff8178;
       }
 
       /* Footer */
@@ -229,6 +276,17 @@
         .side {
           display: none;
         }
+
+        .terminal-output {
+          min-height: 180px;
+          padding: 14px;
+          font-size: 13px;
+        }
+
+        .terminal-input-line {
+          flex-wrap: wrap;
+          padding: 0 14px 14px;
+        }
       }
     </style>
     <script
@@ -237,17 +295,18 @@
     ></script>
     <script defer>
       document.addEventListener("DOMContentLoaded", () => {
-        const editor = document.querySelector("#python-code");
         const runButton = document.querySelector("#run-python");
+        const viewCodeButton = document.querySelector("#view-code");
         const status = document.querySelector("#python-status");
         const output = document.querySelector("#python-output");
         const answerInput = document.querySelector("#python-answer");
+        const answerLine = document.querySelector("#python-answer-line");
         const submitAnswer = document.querySelector("#submit-answer");
-        const answerControls = document.querySelector(
-          "#python-answer-controls",
-        );
+        const codePanel = document.querySelector("#python-code-panel");
+        const codeViewer = document.querySelector("#python-code");
         let answerResolve;
         let pyodide;
+        let outputTimer;
 
         const refreshOutput = () => {
           if (!pyodide) return;
@@ -262,10 +321,29 @@
           if (!answerResolve) return;
           const resolve = answerResolve;
           answerResolve = null;
-          answerControls.hidden = true;
+          answerLine.hidden = true;
           resolve(answerInput.value);
           answerInput.value = "";
         };
+
+        viewCodeButton.addEventListener("click", async () => {
+          const showingCode = !codePanel.hidden;
+          codePanel.hidden = showingCode;
+          viewCodeButton.setAttribute("aria-expanded", String(!showingCode));
+          viewCodeButton.textContent = showingCode ? "View code" : "Hide code";
+
+          if (!showingCode && !codeViewer.value) {
+            try {
+              const response = await fetch("python-code/blackjack.py");
+              if (!response.ok) {
+                throw new Error(`Could not load code (${response.status})`);
+              }
+              codeViewer.value = await response.text();
+            } catch (error) {
+              codeViewer.value = error.message;
+            }
+          }
+        });
 
         submitAnswer.addEventListener("click", submitCurrentAnswer);
         answerInput.addEventListener("keydown", (event) => {
@@ -275,8 +353,10 @@
         runButton.addEventListener("click", async () => {
           runButton.disabled = true;
           status.textContent = "Starting Python…";
+          status.classList.remove("terminal-error");
           output.textContent = "";
-          answerControls.hidden = true;
+          answerLine.hidden = true;
+          answerResolve = null;
 
           try {
             if (!window.loadPyodide) {
@@ -297,15 +377,15 @@
             }
 
             const code = await response.text();
-            editor.value = code;
+            codeViewer.value = code;
 
             status.textContent = "Running…";
             pyodide.runPython("import io, sys\nsys.stdout = io.StringIO()");
 
             pyodide.globals.set("get_input", async (prompt = "") => {
-              status.textContent = prompt;
-              answerControls.hidden = false;
               refreshOutput();
+              status.textContent = prompt;
+              answerLine.hidden = false;
               answerInput.focus();
               return new Promise((resolve) => {
                 answerResolve = resolve;
@@ -313,25 +393,24 @@
             });
 
             const pythonTask = pyodide.runPythonAsync(code);
-
-            // Python suspends at get_input(). Poll stdout while it is waiting
-            // so cards and other print() output appear immediately in the page.
-            const outputTimer = window.setInterval(refreshOutput, 50);
+            outputTimer = window.setInterval(refreshOutput, 50);
 
             await pythonTask;
             window.clearInterval(outputTimer);
+            outputTimer = null;
             refreshOutput();
-
-            if (!output.textContent) {
-              output.textContent = "(The program finished without output.)";
-            }
-            status.textContent = "Done";
+            status.textContent = "Finished";
           } catch (error) {
-            output.textContent = error.message;
+            if (outputTimer) {
+              window.clearInterval(outputTimer);
+              outputTimer = null;
+            }
+            output.textContent = `${output.textContent}${output.textContent ? "\n" : ""}${error.message}`;
             status.textContent = "Python error";
+            status.classList.add("terminal-error");
           } finally {
             answerResolve = null;
-            answerControls.hidden = true;
+            answerLine.hidden = true;
             runButton.disabled = false;
           }
         });
@@ -382,38 +461,29 @@
       <div class="main">
         <h2>TITLE HEADING</h2>
         <h5>Title description, Oct 7, 2025</h5>
-        <section
-          class="python-playground"
-          aria-label="Interactive Blackjack program"
-        >
-          <label for="python-code">Python Blackjack</label>
-          <textarea
-            id="python-code"
-            spellcheck="false"
-            aria-describedby="python-status"
-            readonly
-          >
-Loading python-code/blackjack.py…</textarea>
-          <div class="python-controls">
+        <section class="python-playground" aria-label="Interactive Blackjack terminal">
+          <div class="terminal-titlebar" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-title">Python Blackjack</span>
+          </div>
+          <pre id="python-output" class="terminal-output" aria-label="Blackjack terminal output" aria-live="polite">Press Run Blackjack to start the game.
+</pre>
+          <div id="python-answer-line" class="terminal-input-line" hidden>
+            <span class="terminal-prompt" aria-hidden="true">blackjack &gt;</span>
+            <input id="python-answer" type="text" placeholder="Type your answer" aria-label="Blackjack answer" autocomplete="off" />
+            <button id="submit-answer" type="button">Enter</button>
+          </div>
+          <div class="terminal-controls">
             <button id="run-python" type="button">Run Blackjack</button>
-            <p id="python-status" role="status" aria-live="polite">
-              Select Run Blackjack to start.
-            </p>
+            <button id="view-code" class="secondary" type="button" aria-expanded="false" aria-controls="python-code-panel">View code</button>
+            <p id="python-status" class="terminal-status" role="status" aria-live="polite">Ready.</p>
           </div>
-          <div
-            id="python-answer-controls"
-            class="python-answer-controls"
-            hidden
-          >
-            <input
-              id="python-answer"
-              type="text"
-              placeholder="Type your answer"
-              aria-label="Your answer"
-            />
-            <button id="submit-answer" type="button">Submit</button>
+          <div id="python-code-panel" hidden>
+            <label for="python-code" class="terminal-titlebar">Blackjack source</label>
+            <textarea id="python-code" spellcheck="false" readonly rows="16" aria-label="Blackjack Python source code"></textarea>
           </div>
-          <pre id="python-output" aria-label="Python output"></pre>
         </section>
         <p>Some text..</p>
         <p>
