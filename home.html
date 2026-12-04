@@ -6,54 +6,237 @@
     <meta charset="UTF-8" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Magra:wght@400;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Magra:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style>
-      * { box-sizing: border-box; }
-      body { font-family: "Magra", sans-serif; font-weight: 400; font-style: normal; }
-      header { padding: 60px; text-align: center; background: #34070b; color: white; }
-      .dropdown { position: relative; display: block; background-color: #4caf50; }
-      .dropbtn { background-color: #4caf50; color: white; padding: 16px; font-size: 16px; border: none; cursor: pointer; }
-      .dropdown-content { display: none; position: absolute; background-color: #f9f9f9; min-width: 200px; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); }
-      .dropdown-content a { color: black; padding: 12px 16px; text-decoration: none; display: block; }
-      .dropdown-content a:hover { background-color: #f1f1f1; }
-      .dropdown-content a.active { background-color: #2e7d32; color: white; font-weight: bold; }
-      .dropbtn:hover + .dropdown-content, .dropdown-content:hover { display: block; }
-      .dropbtn:hover { background-color: #3e8e41; }
-      .container { display: flex; flex-wrap: wrap; }
-      .side { flex: 30%; background-color: #f1f1f1; padding: 20px; }
-      .main { flex: 70%; background-color: white; padding: 20px; }
-      .fakeimg { background-color: #aaa; width: 100%; padding: 20px; }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Magra", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+      header {
+        padding: 60px;
+        text-align: center;
+        background: #34070b;
+        color: white;
+      }
+      .dropdown {
+        position: relative;
+        display: block;
+        background-color: #4caf50;
+      }
+      .dropbtn {
+        background-color: #4caf50;
+        color: white;
+        padding: 16px;
+        font-size: 16px;
+        border: none;
+        cursor: pointer;
+      }
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #f9f9f9;
+        min-width: 200px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      }
+      .dropdown-content a {
+        color: black;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+      }
+      .dropdown-content a:hover {
+        background-color: #f1f1f1;
+      }
+      .dropdown-content a.active {
+        background-color: #2e7d32;
+        color: white;
+        font-weight: bold;
+      }
+      .dropbtn:hover + .dropdown-content,
+      .dropdown-content:hover {
+        display: block;
+      }
+      .dropbtn:hover {
+        background-color: #3e8e41;
+      }
+      .container {
+        display: flex;
+        flex-wrap: wrap;
+      }
+      .side {
+        flex: 30%;
+        background-color: #f1f1f1;
+        padding: 20px;
+      }
+      .main {
+        flex: 70%;
+        background-color: white;
+        padding: 20px;
+      }
+      .fakeimg {
+        background-color: #aaa;
+        width: 100%;
+        padding: 20px;
+      }
 
       /* Terminal-style Blackjack playground */
-      .python-playground { width: 100%; overflow: hidden; border: 1px solid #343a40; border-radius: 8px; background: #0b0f14; color: #d7e0e8; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); }
-      .terminal-titlebar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #202630; border-bottom: 1px solid #343a40; font-size: 0.9rem; font-weight: 700; }
-      .terminal-dot { width: 10px; height: 10px; border-radius: 50%; background: #ff5f56; }
-      .terminal-dot:nth-child(2) { background: #ffbd2e; }
-      .terminal-dot:nth-child(3) { background: #27c93f; }
-      .terminal-title { margin-left: 6px; }
-      .terminal-output { min-height: 220px; max-height: 420px; overflow: auto; margin: 0; padding: 18px; color: #d7e0e8; background: #0b0f14; white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
-      .terminal-input-line { display: flex; align-items: center; gap: 10px; padding: 0 18px 14px; background: #0b0f14; }
-      .terminal-prompt { color: #54d18b; white-space: nowrap; }
-      .terminal-input-line input { flex: 1; min-width: 0; padding: 8px 0; border: 0; outline: 0; background: transparent; color: #f5f5f5; font: inherit; }
-      .terminal-input-line input::placeholder { color: #788493; }
-      .terminal-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 16px; background: #202630; border-top: 1px solid #343a40; }
-      .terminal-controls button, .terminal-input-line button { padding: 8px 14px; border: 1px solid #31945e; border-radius: 5px; background: #23834e; color: white; font: inherit; cursor: pointer; }
-      .terminal-controls button:hover, .terminal-input-line button:hover { background: #2ca05f; }
-      .terminal-controls button:disabled { cursor: wait; opacity: 0.65; }
-      .terminal-controls button.secondary { border-color: #586474; background: #303a48; }
-      .terminal-controls button.secondary:hover { background: #3b4858; }
-      .terminal-status { margin: 0; color: #abb7c4; font-size: 0.9rem; }
-      .terminal-error { color: #ff8178; }
-      footer { padding: 20px; text-align: center; background: #ddd; }
+      .python-playground {
+        width: 100%;
+        overflow: hidden;
+        border: 1px solid #343a40;
+        border-radius: 8px;
+        background: #0b0f14;
+        color: #d7e0e8;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", monospace;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      }
+      .terminal-titlebar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        background: #202630;
+        border-bottom: 1px solid #343a40;
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+      .terminal-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ff5f56;
+      }
+      .terminal-dot:nth-child(2) {
+        background: #ffbd2e;
+      }
+      .terminal-dot:nth-child(3) {
+        background: #27c93f;
+      }
+      .terminal-title {
+        margin-left: 6px;
+      }
+      .terminal-output {
+        min-height: 220px;
+        max-height: 420px;
+        overflow: auto;
+        margin: 0;
+        padding: 18px;
+        color: #d7e0e8;
+        background: #0b0f14;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font:
+          14px/1.6 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Monaco,
+          Consolas,
+          "Liberation Mono",
+          monospace;
+      }
+      .terminal-input-line {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 18px 14px;
+        background: #0b0f14;
+      }
+      .terminal-prompt {
+        color: #54d18b;
+        white-space: nowrap;
+      }
+      .terminal-input-line input {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: #f5f5f5;
+        font: inherit;
+      }
+      .terminal-input-line input::placeholder {
+        color: #788493;
+      }
+      .terminal-controls {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 16px;
+        background: #202630;
+        border-top: 1px solid #343a40;
+      }
+      .terminal-controls button,
+      .terminal-input-line button {
+        padding: 8px 14px;
+        border: 1px solid #31945e;
+        border-radius: 5px;
+        background: #23834e;
+        color: white;
+        font: inherit;
+        cursor: pointer;
+      }
+      .terminal-controls button:hover,
+      .terminal-input-line button:hover {
+        background: #2ca05f;
+      }
+      .terminal-controls button:disabled {
+        cursor: wait;
+        opacity: 0.65;
+      }
+      .terminal-controls button.secondary {
+        border-color: #586474;
+        background: #303a48;
+      }
+      .terminal-controls button.secondary:hover {
+        background: #3b4858;
+      }
+      .terminal-status {
+        margin: 0;
+        color: #abb7c4;
+        font-size: 0.9rem;
+      }
+      .terminal-error {
+        color: #ff8178;
+      }
+      footer {
+        padding: 20px;
+        text-align: center;
+        background: #ddd;
+      }
       @media screen and (max-width: 700px) {
-        .container { flex-direction: column; }
-        .side { display: none; }
-        .terminal-output { min-height: 180px; padding: 14px; font-size: 13px; }
-        .terminal-input-line { flex-wrap: wrap; padding: 0 14px 14px; }
+        .container {
+          flex-direction: column;
+        }
+        .side {
+          display: none;
+        }
+        .terminal-output {
+          min-height: 180px;
+          padding: 14px;
+          font-size: 13px;
+        }
+        .terminal-input-line {
+          flex-wrap: wrap;
+          padding: 0 14px 14px;
+        }
       }
     </style>
-    <script defer src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"
+    ></script>
     <script defer>
       document.addEventListener("DOMContentLoaded", () => {
         const runButton = document.querySelector("#run-python");
@@ -103,7 +286,8 @@
           if (!showingCode && !codeViewer.value) {
             try {
               const response = await fetch("python-code/blackjack.py");
-              if (!response.ok) throw new Error(`Could not load code (${response.status})`);
+              if (!response.ok)
+                throw new Error(`Could not load code (${response.status})`);
               codeViewer.value = await response.text();
             } catch (error) {
               codeViewer.value = error.message;
@@ -126,13 +310,18 @@
 
           try {
             if (!window.loadPyodide) {
-              throw new Error("Python could not load. Check your internet connection and try again.");
+              throw new Error(
+                "Python could not load. Check your internet connection and try again.",
+              );
             }
             if (!pyodide) pyodide = await loadPyodide();
 
             status.textContent = "Loading Blackjack…";
             const response = await fetch("python-code/blackjack.py");
-            if (!response.ok) throw new Error(`Could not load python-code/blackjack.py (${response.status})`);
+            if (!response.ok)
+              throw new Error(
+                `Could not load python-code/blackjack.py (${response.status})`,
+              );
             const code = await response.text();
             codeViewer.value = code;
 
@@ -146,7 +335,9 @@
               status.textContent = prompt;
               answerLine.hidden = false;
               answerInput.focus();
-              return new Promise((resolve) => { answerResolve = resolve; });
+              return new Promise((resolve) => {
+                answerResolve = resolve;
+              });
             });
 
             const pythonTask = pyodide.runPythonAsync(code);
@@ -161,7 +352,9 @@
               window.clearInterval(outputTimer);
               outputTimer = null;
             }
-            appendTerminalText(`${output.textContent ? "\n" : ""}${error.message}`);
+            appendTerminalText(
+              `${output.textContent ? "\n" : ""}${error.message}`,
+            );
             status.textContent = "Python error";
             status.classList.add("terminal-error");
           } finally {
@@ -197,7 +390,10 @@
         <h2>About Me</h2>
         <h5>Photo of me:(ill get there)</h5>
         <div class="fakeimg" style="height: 200px">Image</div>
-        <p>I'm Marlowe. Im currently doing web and mobile devolpment at FLCC. I will add more info here soon.</p>
+        <p>
+          I'm Marlowe. Im currently doing web and mobile devolpment at FLCC. I
+          will add more info here soon.
+        </p>
         <h3>More Text</h3>
         <p>Lorem ipsum dolor sit ame.</p>
         <div class="fakeimg" style="height: 60px" alt="placeholder">Image</div>
@@ -209,35 +405,86 @@
       <div class="main">
         <h2>TITLE HEADING</h2>
         <h5>Title description, Oct 7, 2025</h5>
-        <section class="python-playground" aria-label="Interactive Blackjack terminal">
+        <section
+          class="python-playground"
+          aria-label="Interactive Blackjack terminal"
+        >
           <div class="terminal-titlebar" aria-hidden="true">
-            <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
+            <span class="terminal-dot"></span><span class="terminal-dot"></span
+            ><span class="terminal-dot"></span>
             <span class="terminal-title">Python Blackjack</span>
           </div>
-          <pre id="python-output" class="terminal-output" aria-label="Blackjack terminal output" aria-live="polite">Press Run Blackjack to start the game.</pre>
+          <pre
+            id="python-output"
+            class="terminal-output"
+            aria-label="Blackjack terminal output"
+            aria-live="polite"
+          >
+Press Run Blackjack to start the game.</pre>
           <div id="python-answer-line" class="terminal-input-line" hidden>
-            <span class="terminal-prompt" aria-hidden="true">blackjack &gt;</span>
-            <input id="python-answer" type="text" placeholder="Type your answer" aria-label="Blackjack answer" autocomplete="off" />
+            <span class="terminal-prompt" aria-hidden="true"
+              >blackjack &gt;</span
+            >
+            <input
+              id="python-answer"
+              type="text"
+              placeholder="Type your answer"
+              aria-label="Blackjack answer"
+              autocomplete="off"
+            />
             <button id="submit-answer" type="button">Enter</button>
           </div>
           <div class="terminal-controls">
             <button id="run-python" type="button">Run Blackjack</button>
-            <button id="view-code" class="secondary" type="button" aria-expanded="false" aria-controls="python-code-panel">View code</button>
-            <p id="python-status" class="terminal-status" role="status" aria-live="polite">Ready.</p>
+            <button
+              id="view-code"
+              class="secondary"
+              type="button"
+              aria-expanded="false"
+              aria-controls="python-code-panel"
+            >
+              View code
+            </button>
+            <p
+              id="python-status"
+              class="terminal-status"
+              role="status"
+              aria-live="polite"
+            >
+              Ready.
+            </p>
           </div>
           <div id="python-code-panel" hidden>
-            <label for="python-code" class="terminal-titlebar">Blackjack source</label>
-            <textarea id="python-code" spellcheck="false" readonly rows="16" aria-label="Blackjack Python source code"></textarea>
+            <label for="python-code" class="terminal-titlebar"
+              >Blackjack source</label
+            >
+            <textarea
+              id="python-code"
+              spellcheck="false"
+              readonly
+              rows="16"
+              aria-label="Blackjack Python source code"
+            ></textarea>
           </div>
         </section>
         <p>Some text..</p>
-        <p>Sunt in culpa qui officia deserunt mollit anim id est laborum consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
+        <p>
+          Sunt in culpa qui officia deserunt mollit anim id est laborum
+          consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+          labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+          exercitation ullamco.
+        </p>
         <br />
         <h2>TITLE HEADING</h2>
         <h5>Title description, Sep 2, 2025</h5>
         <div class="fakeimg" style="height: 200px" alt="placeholder">Image</div>
         <p>Some text..</p>
-        <p>Sunt in culpa qui officia deserunt mollit anim id est laborum consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
+        <p>
+          Sunt in culpa qui officia deserunt mollit anim id est laborum
+          consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+          labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+          exercitation ullamco.
+        </p>
       </div>
     </div>
     <footer><h2>Footer</h2></footer>
