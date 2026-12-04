@@ -236,7 +236,7 @@
         const answerInput = document.querySelector("#python-answer");
         const submitAnswer = document.querySelector("#submit-answer");
         let answerResolve;
-                submitAnswer.addEventListener("click", () => {
+        submitAnswer.addEventListener("click", () => {
           if (answerResolve) {
             answerResolve(answerInput.value);
             answerResolve = null;
@@ -279,14 +279,14 @@
             pyodide.runPython("import io, sys\nsys.stdout = io.StringIO()");
 
             // Set up browser prompts before running interactive Python.
-           let answerResolve;
+            let answerResolve;
 
-          pyodide.globals.set("input", async (prompt = "") => {
-            status.textContent = prompt;
-            return new Promise((resolve) => {
-              answerResolve = resolve;
+            pyodide.globals.set("input", async (prompt = "") => {
+              status.textContent = prompt;
+              return new Promise((resolve) => {
+                answerResolve = resolve;
+              });
             });
-          });
 
             await pyodide.runPythonAsync(code);
             output.textContent =
