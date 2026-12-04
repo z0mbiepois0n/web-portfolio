@@ -165,6 +165,12 @@
         gap: 12px;
         padding: 12px 16px;
         background: #303541;
+                    <input
+              id="python-answer"
+              type="text"
+              placeholder="Type your answer"
+            />
+            <button id="submit-answer" type="button">Submit</button>
       }
 
       .python-controls button {
@@ -227,6 +233,20 @@
         const runButton = document.querySelector("#run-python");
         const status = document.querySelector("#python-status");
         const output = document.querySelector("#python-output");
+        const answerInput = document.querySelector("#python-answer");
+        const submitAnswer = document.querySelector("#submit-answer");
+        let answerResolve;
+                submitAnswer.addEventListener("click", () => {
+          if (answerResolve) {
+            answerResolve(answerInput.value);
+            answerResolve = null;
+            answerInput.value = "";
+          }
+        });
+
+        answerInput.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") submitAnswer.click();
+        });
         let pyodide;
 
         runButton.addEventListener("click", async () => {
@@ -259,10 +279,14 @@
             pyodide.runPython("import io, sys\nsys.stdout = io.StringIO()");
 
             // Set up browser prompts before running interactive Python.
-            pyodide.globals.set(
-              "input",
-              (prompt = "") => window.prompt(prompt) || "",
-            );
+           let answerResolve;
+
+          pyodide.globals.set("input", async (prompt = "") => {
+            status.textContent = prompt;
+            return new Promise((resolve) => {
+              answerResolve = resolve;
+            });
+          });
 
             await pyodide.runPythonAsync(code);
             output.textContent =
