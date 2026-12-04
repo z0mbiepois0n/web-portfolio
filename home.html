@@ -249,6 +249,15 @@
         let answerResolve;
         let pyodide;
 
+        const refreshOutput = () => {
+          if (!pyodide) return;
+          const text = pyodide.runPython("sys.stdout.getvalue()");
+          if (text) {
+            output.textContent = text;
+            output.scrollTop = output.scrollHeight;
+          }
+        };
+
         const submitCurrentAnswer = () => {
           if (!answerResolve) return;
           const resolve = answerResolve;
@@ -292,24 +301,36 @@
 
             status.textContent = "Running…";
             pyodide.runPython("import io, sys\nsys.stdout = io.StringIO()");
+
             pyodide.globals.set("get_input", async (prompt = "") => {
               status.textContent = prompt;
               answerControls.hidden = false;
+              refreshOutput();
               answerInput.focus();
               return new Promise((resolve) => {
                 answerResolve = resolve;
               });
             });
 
-            await pyodide.runPythonAsync(code);
-            output.textContent =
-              pyodide.runPython("sys.stdout.getvalue()") ||
-              "(The program finished without output.)";
+            const pythonTask = pyodide.runPythonAsync(code);
+
+            // Python suspends at get_input(). Poll stdout while it is waiting
+            // so cards and other print() output appear immediately in the page.
+            const outputTimer = window.setInterval(refreshOutput, 50);
+
+            await pythonTask;
+            window.clearInterval(outputTimer);
+            refreshOutput();
+
+            if (!output.textContent) {
+              output.textContent = "(The program finished without output.)";
+            }
             status.textContent = "Done";
           } catch (error) {
             output.textContent = error.message;
             status.textContent = "Python error";
           } finally {
+            answerResolve = null;
             answerControls.hidden = true;
             runButton.disabled = false;
           }
@@ -371,8 +392,7 @@
             spellcheck="false"
             aria-describedby="python-status"
             readonly
-          >
-Loading python-code/blackjack.py…</textarea>
+          >Loading python-code/blackjack.py…</textarea>
           <div class="python-controls">
             <button id="run-python" type="button">Run Blackjack</button>
             <p id="python-status" role="status" aria-live="polite">
