@@ -97,6 +97,7 @@
       .dropbtn:hover {
         background-color: #3e8e41;
       }
+
       /* Column container */
       .container {
         display: flex;
@@ -165,12 +166,6 @@
         gap: 12px;
         padding: 12px 16px;
         background: #303541;
-                    <input
-              id="python-answer"
-              type="text"
-              placeholder="Type your answer"
-            />
-            <button id="submit-answer" type="button">Submit</button>
       }
 
       .python-controls button {
@@ -191,6 +186,19 @@
       .python-controls p {
         margin: 0;
         font-size: 0.9rem;
+      }
+
+      .python-answer-controls {
+        display: flex;
+        gap: 8px;
+        padding: 12px 16px;
+        background: #303541;
+      }
+
+      .python-answer-controls input {
+        min-width: 0;
+        padding: 8px;
+        font: inherit;
       }
 
       .python-playground pre {
@@ -235,24 +243,29 @@
         const output = document.querySelector("#python-output");
         const answerInput = document.querySelector("#python-answer");
         const submitAnswer = document.querySelector("#submit-answer");
+        const answerControls = document.querySelector("#python-answer-controls");
         let answerResolve;
-        submitAnswer.addEventListener("click", () => {
-          if (answerResolve) {
-            answerResolve(answerInput.value);
-            answerResolve = null;
-            answerInput.value = "";
-          }
-        });
-
-        answerInput.addEventListener("keydown", (event) => {
-          if (event.key === "Enter") submitAnswer.click();
-        });
         let pyodide;
+
+        const submitCurrentAnswer = () => {
+          if (!answerResolve) return;
+          const resolve = answerResolve;
+          answerResolve = null;
+          answerControls.hidden = true;
+          resolve(answerInput.value);
+          answerInput.value = "";
+        };
+
+        submitAnswer.addEventListener("click", submitCurrentAnswer);
+        answerInput.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") submitCurrentAnswer();
+        });
 
         runButton.addEventListener("click", async () => {
           runButton.disabled = true;
           status.textContent = "Starting Python…";
           output.textContent = "";
+          answerControls.hidden = true;
 
           try {
             if (!window.loadPyodide) {
@@ -277,12 +290,10 @@
 
             status.textContent = "Running…";
             pyodide.runPython("import io, sys\nsys.stdout = io.StringIO()");
-
-            // Set up browser prompts before running interactive Python.
-            let answerResolve;
-
-            pyodide.globals.set("input", async (prompt = "") => {
+            pyodide.globals.set("get_input", async (prompt = "") => {
               status.textContent = prompt;
+              answerControls.hidden = false;
+              answerInput.focus();
               return new Promise((resolve) => {
                 answerResolve = resolve;
               });
@@ -297,6 +308,7 @@
             output.textContent = error.message;
             status.textContent = "Python error";
           } finally {
+            answerControls.hidden = true;
             runButton.disabled = false;
           }
         });
@@ -357,13 +369,21 @@
             spellcheck="false"
             aria-describedby="python-status"
             readonly
-          >
-Loading python-code/blackjack.py…</textarea>
+          >Loading python-code/blackjack.py…</textarea>
           <div class="python-controls">
             <button id="run-python" type="button">Run Blackjack</button>
             <p id="python-status" role="status" aria-live="polite">
               Select Run Blackjack to start.
             </p>
+          </div>
+          <div id="python-answer-controls" class="python-answer-controls" hidden>
+            <input
+              id="python-answer"
+              type="text"
+              placeholder="Type your answer"
+              aria-label="Your answer"
+            />
+            <button id="submit-answer" type="button">Submit</button>
           </div>
           <pre id="python-output" aria-label="Python output"></pre>
         </section>
