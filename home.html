@@ -133,7 +133,8 @@
         border-radius: 8px;
         background: #0b0f14;
         color: #d7e0e8;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
           "Liberation Mono", monospace;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
       }
@@ -178,8 +179,14 @@
         background: #0b0f14;
         white-space: pre-wrap;
         overflow-wrap: anywhere;
-        font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-          "Liberation Mono", monospace;
+        font:
+          14px/1.6 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Monaco,
+          Consolas,
+          "Liberation Mono",
+          monospace;
       }
 
       .terminal-input-line {
@@ -461,28 +468,68 @@
       <div class="main">
         <h2>TITLE HEADING</h2>
         <h5>Title description, Oct 7, 2025</h5>
-        <section class="python-playground" aria-label="Interactive Blackjack terminal">
+        <section
+          class="python-playground"
+          aria-label="Interactive Blackjack terminal"
+        >
           <div class="terminal-titlebar" aria-hidden="true">
             <span class="terminal-dot"></span>
             <span class="terminal-dot"></span>
             <span class="terminal-dot"></span>
             <span class="terminal-title">Python Blackjack</span>
           </div>
-          <pre id="python-output" class="terminal-output" aria-label="Blackjack terminal output" aria-live="polite">Press Run Blackjack to start the game.
+          <pre
+            id="python-output"
+            class="terminal-output"
+            aria-label="Blackjack terminal output"
+            aria-live="polite"
+          >
+Press Run Blackjack to start the game.
 </pre>
           <div id="python-answer-line" class="terminal-input-line" hidden>
-            <span class="terminal-prompt" aria-hidden="true">blackjack &gt;</span>
-            <input id="python-answer" type="text" placeholder="Type your answer" aria-label="Blackjack answer" autocomplete="off" />
+            <span class="terminal-prompt" aria-hidden="true"
+              >blackjack &gt;</span
+            >
+            <input
+              id="python-answer"
+              type="text"
+              placeholder="Type your answer"
+              aria-label="Blackjack answer"
+              autocomplete="off"
+            />
             <button id="submit-answer" type="button">Enter</button>
           </div>
           <div class="terminal-controls">
             <button id="run-python" type="button">Run Blackjack</button>
-            <button id="view-code" class="secondary" type="button" aria-expanded="false" aria-controls="python-code-panel">View code</button>
-            <p id="python-status" class="terminal-status" role="status" aria-live="polite">Ready.</p>
+            <button
+              id="view-code"
+              class="secondary"
+              type="button"
+              aria-expanded="false"
+              aria-controls="python-code-panel"
+            >
+              View code
+            </button>
+            <p
+              id="python-status"
+              class="terminal-status"
+              role="status"
+              aria-live="polite"
+            >
+              Ready.
+            </p>
           </div>
           <div id="python-code-panel" hidden>
-            <label for="python-code" class="terminal-titlebar">Blackjack source</label>
-            <textarea id="python-code" spellcheck="false" readonly rows="16" aria-label="Blackjack Python source code"></textarea>
+            <label for="python-code" class="terminal-titlebar"
+              >Blackjack source</label
+            >
+            <textarea
+              id="python-code"
+              spellcheck="false"
+              readonly
+              rows="16"
+              aria-label="Blackjack Python source code"
+            ></textarea>
           </div>
         </section>
         <p>Some text..</p>
