@@ -243,7 +243,9 @@
         const output = document.querySelector("#python-output");
         const answerInput = document.querySelector("#python-answer");
         const submitAnswer = document.querySelector("#submit-answer");
-        const answerControls = document.querySelector("#python-answer-controls");
+        const answerControls = document.querySelector(
+          "#python-answer-controls",
+        );
         let answerResolve;
         let pyodide;
 
@@ -369,14 +371,19 @@
             spellcheck="false"
             aria-describedby="python-status"
             readonly
-          >Loading python-code/blackjack.py…</textarea>
+          >
+Loading python-code/blackjack.py…</textarea>
           <div class="python-controls">
             <button id="run-python" type="button">Run Blackjack</button>
             <p id="python-status" role="status" aria-live="polite">
               Select Run Blackjack to start.
             </p>
           </div>
-          <div id="python-answer-controls" class="python-answer-controls" hidden>
+          <div
+            id="python-answer-controls"
+            class="python-answer-controls"
+            hidden
+          >
             <input
               id="python-answer"
               type="text"
